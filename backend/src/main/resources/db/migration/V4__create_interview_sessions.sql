@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS interview_sessions (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL COMMENT '所属用户',
+    resume_id BIGINT COMMENT '使用的简历',
+    company_id BIGINT COMMENT '面试公司',
+    job_title VARCHAR(255) COMMENT '面试岗位名称',
+    job_description TEXT COMMENT '岗位描述/JD',
+    ai_model VARCHAR(50) DEFAULT 'gpt-4o-mini' COMMENT '使用的AI模型',
+    asr_provider VARCHAR(50) DEFAULT 'openai' COMMENT '使用的语音识别',
+    session_status VARCHAR(20) DEFAULT 'ongoing' COMMENT '会话状态',
+    duration_seconds INT DEFAULT 0 COMMENT '面试时长(秒)',
+    notes TEXT COMMENT '备注',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (resume_id) REFERENCES resumes(id) ON DELETE SET NULL,
+    FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL,
+    INDEX idx_user_id (user_id),
+    INDEX idx_session_status (session_status),
+    INDEX idx_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='面试会话表';

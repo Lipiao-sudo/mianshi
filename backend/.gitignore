@@ -1,0 +1,10 @@
+target/
+*.class
+*.jar
+*.war
+*.log
+logs/
+uploads/
+.mvn/
+mvnw
+mvnw.cmd
